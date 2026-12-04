@@ -364,7 +364,11 @@
 
     // Check if all cards in activeDeck have been marked
     if (state.statuses.size >= state.activeDeck.length) {
-      setTimeout(() => renderSummary(), 220);
+      state.isTransitioning = true;
+      setTimeout(() => {
+        state.isTransitioning = false;
+        renderSummary();
+      }, 220);
       return;
     }
 
@@ -376,7 +380,11 @@
       if (nextUnmarked !== -1) {
         transitionToIndex(nextUnmarked);
       } else {
-        setTimeout(() => renderSummary(), 220);
+        state.isTransitioning = true;
+        setTimeout(() => {
+          state.isTransitioning = false;
+          renderSummary();
+        }, 220);
       }
     }
   }
